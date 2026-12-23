@@ -1,0 +1,481 @@
+<!DOCTYPE html>
+<html lang="ja">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>WebAPIでできること（とてつもなく抜粋）</title>
+  <meta name="color-scheme" content="light dark">
+  <style>
+    body {
+      max-width: 720px;
+      margin: auto;
+      padding: 16px;
+    }
+
+    ul {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+    }
+
+    li {
+      margin: 0;
+      padding: 0;
+    }
+
+    a {
+      color: #333;
+    }
+
+    section {
+      background: #f4f4f4;
+    }
+
+    canvas,
+    video {
+      max-width: 100%
+    }
+
+    #keys {
+      position: relative;
+      height: 160px;
+      width: 1056px
+    }
+
+    #wrap {
+      overflow-x: auto
+    }
+
+    #keys button {
+      position: absolute;
+      top: 0;
+      padding: 0;
+      border: 1px solid #000;
+      border-radius: 0 0 4px 4px;
+      box-sizing: border-box
+    }
+
+    #keys .w {
+      width: 48px;
+      height: 160px;
+      background: #fff;
+      color: #000
+    }
+
+    #keys .b {
+      width: 30px;
+      height: 100px;
+      background: #000;
+      color: #fff;
+      z-index: 1
+    }
+
+    #keys .on {
+      background: #888
+    }
+  </style>
+</head>
+
+<body>
+
+  <h1>WebAPIでできること（とてつもなく抜粋）</h1>
+  <p>WebAPI、マジ凄いです。</p>
+  <p>これ全部、オフラインで使えるらしいんです</p>
+  <p>シンプルなCSSもいいですね。</p>
+
+  <nav aria-label="目次" class="toc">
+    <p class="toc-title">目次</p>
+    <ul>
+      <li><a href="#sec1">#1 Web Audio API① "劇的レパートリーすぎるピアノ"</a></li>
+      <li><a href="#sec2">#2 Web Audio API② "マイクと画面連動するアレ"」</a></li>
+      <li><a href="#sec3">#3 Speech Synthesis API "読み上げるやつ"</a></li>
+      <li><a href="#sec4">#4 EyeDropper API "Color Picker"</a></li>
+      <li><a href="#sec5">#5 Document Picture-in-Picture API "ピクチャー・イン・ピクチャーってこれのことかよ"</a></li>
+      <li><a href="#sec"></a></li>
+      <li><a href="#sec"></a></li>
+      <li><a href="#sec"></a></li>
+      <li><a href="#sec20"># Battery Status API "バッテリー残量確認（画面でできるけど）</a></li>
+      </ol>
+  </nav>
+
+
+
+
+  <hr>
+  <section id="sec1">
+    <h2>#1 Web Audio API① 「ピアノ」（怒涛の23色セット!!!!!）</h2>
+    <a target="_blank" href="https://developer.mozilla.org/en-US/docs/Web/API/Web_Audio_API">
+      MDN 「Web Audio API」ページはコチラ！！！
+    </a>
+    <p>37鍵。クリックか、パソコンのキー（A W S E D F T G Y H U J K O L P ;）で中央のドから演奏できます。</p>
+    <p>音色 <select id="tone"></select>
+      <label><input type="checkbox" id="sustain">音を伸ばす（ペダル）</label>
+    </p>
+    <div id="wrap">
+      <div id="keys"></div>
+    </div>
+  </section>
+
+  <hr>
+  <section id="sec2">
+    <h2>#2 Web Audio API② "マイクと画面が連動するアレ"</h2>
+    <div id="flame" style="font-size:64px;width:max-content">🕯️</div>
+    <button id="micBtn">火をつける</button>
+    <span id="micMsg">ついたら、マイクにフーッと息を吹きかけて。</span>
+  </section>
+
+  <hr>
+  <section id="sec3">
+    <h2>#3 Speech Synthesis API "読み上げるやつ"</h2>
+    <a target="_blank" href="https://developer.mozilla.org/en-US/docs/Web/API/SpeechSynthesis">
+      MDN「SpeechSynthesis」のページはコチラ！！！
+    </a>
+    <input type="text" id="say" value="わたしはブラウザです。しゃべれます。">
+    <p>声の高さ <input type="range" id="pitch" min="0" max="2" step="0.1" value="1"></p>
+    <button data-rate="1">ふつうに言う</button><button data-rate="0.5">ゆっくり</button><button data-rate="2.5">早口</button>
+  </section>
+
+  <hr>
+  <section id="sec4">
+    <h2>#4 EyeDropper API "Color Picker"</h2>
+    <a target="_blank" href="">
+      MDN「　　」のページはコチラ！！！
+    </a>
+    <p>ブラウザの外の色も吸い取れます（PC版のChrome・Edge）。</p>
+    <button id="eyeBtn">色を盗む</button> <input type="color" id="swatch"> <b id="color"></b>
+  </section>
+
+  <hr>
+  <section id="sec5">
+    <h2>#5 Document Picture-in-Picture API "ピクチャー・イン・ピクチャーってこれのことかよ"</h2>
+    <a target="_blank" href="">
+      MDN「　　」のページはコチラ！！！
+    </a>
+    <p>ネコが小窓になって、他のアプリの手前に居座ります（PC版のChrome・Edge）。</p>
+    <button id="pipBtn">🐱</button> <span id="pipMsg"></span>
+  </section>
+  <hr>
+  <section>
+    <h2>🪞 Screen Capture APIを使った「無限合わせ鏡」</h2>
+    <a target="_blank" href="">
+      MDN「　　」のページはコチラ！！！
+    </a>
+    <p>共有する画面で、このタブか画面全体を選んでください。</p>
+    <button id="scrBtn">鏡の世界へ／止める</button>
+    <video id="scr" muted autoplay playsinline></video>
+  </section>
+  <hr>
+  <section>
+    <h2>🎬 MediaRecorder APIを使った「お絵かきが動画になる」</h2>
+    <a target="_blank" href="">
+      MDN「　　」のページはコチラ！！！
+    </a>
+    <p>ペンの色を選んで上の白い紙に果物を描いたら、変身ボタン！</p>
+    <div id="colors"></div>
+    <canvas id="pad" width="600" height="300" style="border:1px solid;touch-action:none"></canvas>
+    <button id="recBtn">録画スタート／ストップ</button> <span id="recMsg"></span><br>
+    <video id="rec" controls></video>
+    <h2>🍎 描いた果物をドット絵に変身</h2>
+    <button id="clearBtn">紙を白くする</button><button id="pixBtn">ドット絵に変身</button>
+    <canvas id="out" width="600" height="300" style="border:1px solid"></canvas>
+  </section>
+  <hr>
+  <section>
+    <h2>👾 File APIとCanvas APIを使った「写真をドット絵にする機械」</h2>
+    <a target="_blank" href="">
+      MDN「　　」のページはコチラ！！！
+    </a>
+    <input type="file" id="pic" accept="image/*"><br>
+    <canvas id="dot" width="0" height="0" style="width:100%;image-rendering:pixelated"></canvas>
+  </section>
+  <hr>
+  <section id="sec20">
+    <h2># Battery Status API "バッテリー残量確認（画面でできるけど）"</h2>
+    <div>
+      <a target="_blank" href="Battery Status API">
+        MDN「Battery Status API」のページはコチラ！！！
+      </a>
+    </div>
+    <button onclick="navigator.getBattery().then(b => alert('残量: ' + Math.round(b.level*100) + '%'))">
+      今のバッテリー残量を見る
+    </button>
+  </section>
+
+
+  <script>
+    const $ = id => document.getElementById(id);
+    let ac;
+    const audio = () => { ac ||= new AudioContext(); ac.resume(); return ac; };
+
+    // 音色: w=波形か倍音 a=立ち上がり d=長さ v=ビブラート s=高さの滑り x=倍率 dist=歪み f=こもり noise=雑音
+    const tones = {
+      'ピアノ風': { w: [1, .5, .25, .12, .08, .04] },
+      'オルゴール風': { w: 'sine', x: 2 },
+      'ファミコン風': { w: 'square', d: .3 },
+      '笛（三角波）': { w: 'triangle', a: .05 },
+      'ノコギリ波': { w: 'sawtooth' },
+      'オルガン風': { w: [1, .8, .6, .8, 0, .4, 0, .5], a: .03 },
+      'フルート風': { w: 'sine', a: .15, v: .01 },
+      'バイオリン風': { w: 'sawtooth', a: .25, v: .015, f: 3000 },
+      'チェロ風': { w: 'sawtooth', a: .2, v: .01, x: .5, f: 1200 },
+      'トランペット風': { w: [1, .9, .8, .6, .5, .3, .2], a: .06 },
+      'クラリネット風': { w: [1, 0, .5, 0, .3, 0, .15], a: .05 },
+      '鉄琴風': { w: 'sine', x: 4, d: 2 },
+      'ベル風': { w: 'sine', extra: 2.76, d: 3 },
+      '木琴風': { w: [1, 0, 0, .5], d: .25 },
+      'エレキギター風': { w: 'sawtooth', dist: true, f: 2500 },
+      'ベース風': { w: 'triangle', x: .25 },
+      '宇宙風': { w: 'sine', s: 3, d: 1.5, v: .05 },
+      'レーザー銃': { w: 'square', s: .1, d: .4 },
+      '水滴風': { w: 'sine', s: 2.5, d: .2 },
+      'おばけ風': { w: 'sine', a: .3, v: .08, s: .8, d: 2 },
+      'ロボット風': { w: 'square', v: .3, vr: 40 },
+      'ネコ風': { w: 'sawtooth', a: .1, s: .7, x: 2, f: 1500, d: .7 },
+      'ドラム風': { noise: true, d: .2 }
+    };
+    for (const name in tones) $('tone').add(new Option(name));
+    function sound(freq) {
+      const p = tones[$('tone').value], c = audio(), t = c.currentTime;
+      const len = (p.d || 1.2) * ($('sustain').checked ? 3 : 1);
+      const g = c.createGain();
+      g.gain.setValueAtTime(.001, t);
+      g.gain.linearRampToValueAtTime(.2, t + (p.a || .01));
+      g.gain.exponentialRampToValueAtTime(.001, t + len);
+      let input = g;
+      if (p.f) {
+        const f = c.createBiquadFilter(); f.frequency.value = p.f;
+        f.connect(input); input = f;
+      }
+      if (p.dist) {
+        const ws = c.createWaveShaper();
+        ws.curve = Float32Array.from({ length: 256 }, (_, i) => Math.tanh((i / 128 - 1) * 8));
+        ws.connect(input); input = ws;
+      }
+      g.connect(c.destination);
+      const start = node => { node.start(t); node.stop(t + len); };
+      if (p.noise) {
+        const buf = c.createBuffer(1, c.sampleRate * len, c.sampleRate);
+        buf.getChannelData(0).forEach((_, i, a) => a[i] = Math.random() * 2 - 1);
+        const src = c.createBufferSource(), band = c.createBiquadFilter();
+        src.buffer = buf; band.type = 'bandpass'; band.frequency.value = freq * 3;
+        src.connect(band).connect(input); start(src);
+        return;
+      }
+      [1, p.extra].filter(Boolean).forEach(ratio => {
+        const o = c.createOscillator(), hz = freq * (p.x || 1) * ratio;
+        if (Array.isArray(p.w)) o.setPeriodicWave(c.createPeriodicWave(new Float32Array(p.w.length + 1), new Float32Array([0, ...p.w])));
+        else o.type = p.w;
+        o.frequency.setValueAtTime(hz, t);
+        if (p.s) o.frequency.exponentialRampToValueAtTime(hz * p.s, t + len);
+        if (p.v) {
+          const lfo = c.createOscillator(), depth = c.createGain();
+          lfo.frequency.value = p.vr || 6; depth.gain.value = hz * p.v;
+          lfo.connect(depth).connect(o.frequency); start(lfo);
+        }
+        o.connect(input); start(o);
+      });
+    }
+
+    // ピアノ
+    const names = ['ド', 'ド#', 'レ', 'レ#', 'ミ', 'ファ', 'ファ#', 'ソ', 'ソ#', 'ラ', 'ラ#', 'シ'];
+    const pcKeys = 'awsedftgyhujkolp;';
+    let whites = 0;
+    for (let n = 48; n <= 84; n++) {
+      const b = document.createElement('button'), black = names[n % 12].includes('#');
+      const key = n >= 60 ? pcKeys[n - 60] : undefined;
+      b.className = black ? 'b' : 'w';
+      b.style.left = (black ? whites * 48 - 15 : whites++ * 48) + 'px';
+      b.title = names[n % 12];
+      if (!black) b.innerHTML = '<br><br><br><br><br><br>' + names[n % 12];
+      const play = () => {
+        sound(440 * 2 ** ((n - 69) / 12));
+        b.classList.add('on');
+        setTimeout(() => b.classList.remove('on'), 150);
+      };
+      b.onpointerdown = play;
+      b.onclick = e => { if (e.detail === 0) play(); };
+      if (key) addEventListener('keydown', e => {
+        if (e.key.toLowerCase() === key && !e.repeat && !e.ctrlKey && !e.metaKey && e.target.type !== 'text') play();
+      });
+      $('keys').append(b);
+    }
+    $('wrap').scrollLeft = 200;
+
+    // ろうそく
+    $('micBtn').onclick = async () => {
+      $('micBtn').disabled = true;
+      try {
+        const mic = await navigator.mediaDevices.getUserMedia({ audio: { noiseSuppression: false, echoCancellation: false, autoGainControl: false } });
+        const c = audio(), an = c.createAnalyser(), src = c.createMediaStreamSource(mic);
+        src.connect(an);
+        const data = new Float32Array(an.fftSize);
+        let strong = 0;
+        $('flame').textContent = '🔥';
+        $('micMsg').textContent = 'フーッとして！';
+        const listen = () => {
+          an.getFloatTimeDomainData(data);
+          const vol = Math.sqrt(data.reduce((a, n) => a + n * n, 0) / data.length);
+          strong = vol > 0.15 ? strong + 1 : 0;
+          $('flame').style.transform = `skewX(${-Math.min(vol * 150, 35)}deg)`;
+          if (strong < 15) return requestAnimationFrame(listen);
+          mic.getTracks().forEach(t => t.stop()); src.disconnect();
+          $('flame').textContent = '💨';
+          $('flame').style.transform = '';
+          $('micMsg').textContent = '消えた！おめでとう 🎉';
+          $('micBtn').disabled = false;
+        };
+        listen();
+      } catch (e) { $('micMsg').textContent = 'マイクを使えませんでした：' + e.name; $('micBtn').disabled = false; }
+    };
+
+    // 腹話術
+    document.querySelectorAll('[data-rate]').forEach(b => b.onclick = () => {
+      speechSynthesis.cancel();
+      const u = new SpeechSynthesisUtterance($('say').value);
+      u.lang = 'ja-JP';
+      u.voice = speechSynthesis.getVoices().find(v => v.lang.startsWith('ja') && v.localService) || null;
+      u.rate = +b.dataset.rate;
+      u.pitch = +$('pitch').value;
+      speechSynthesis.speak(u);
+    });
+
+    // 色泥棒
+    $('eyeBtn').onclick = async () => {
+      if (!window.EyeDropper) return $('color').textContent = 'このブラウザは未対応です';
+      try {
+        const { sRGBHex } = await new EyeDropper().open();
+        $('swatch').value = sRGBHex;
+        $('color').textContent = sRGBHex + ' を盗みました';
+      } catch { $('color').textContent = 'キャンセルしました'; }
+    };
+
+    // ネコ
+    async function videoCat() {
+      const c = document.createElement('canvas'); c.width = 320; c.height = 180;
+      const x = c.getContext('2d'), v = document.createElement('video');
+      const draw = () => {
+        x.fillStyle = '#ffd23f'; x.fillRect(0, 0, 320, 180);
+        x.fillStyle = '#17204d'; x.font = '22px sans-serif';
+        x.fillText(new Date().toLocaleTimeString('ja-JP') + ' だにゃ', 60, 40);
+        x.font = '70px sans-serif'; x.fillText('🐈', Math.random() * 230, 140);
+      };
+      draw();
+      v.muted = true; v.srcObject = c.captureStream();
+      const id = setInterval(draw, 1000);
+      try {
+        await v.play(); draw();
+        await v.requestPictureInPicture();
+        v.addEventListener('leavepictureinpicture', () => { clearInterval(id); v.pause(); });
+      } catch (e) { clearInterval(id); $('pipMsg').textContent = '出せませんでした：' + e.name; }
+    }
+    $('pipBtn').onclick = async () => {
+      if (!window.documentPictureInPicture) return videoCat();
+      try {
+        const w = await documentPictureInPicture.requestWindow({ width: 280, height: 160 });
+        w.document.body.style.cssText = 'margin:0;overflow:hidden;background:#ffd23f;color:#17204d;font:20px sans-serif;text-align:center';
+        const time = w.document.createElement('p'), cat = w.document.createElement('div');
+        cat.style.cssText = 'font-size:60px;position:relative;transition:left 1s';
+        cat.textContent = '🐈';
+        cat.onclick = () => cat.textContent = cat.textContent === '🐈' ? '😾' : '🐈';
+        w.document.body.append(time, cat);
+        const move = () => {
+          time.textContent = new Date().toLocaleTimeString('ja-JP') + ' だにゃ';
+          cat.style.left = (Math.random() * 160 - 80) + 'px';
+        };
+        move();
+        const id = w.setInterval(move, 1000);
+        w.addEventListener('pagehide', () => w.clearInterval(id));
+      } catch { videoCat(); }
+    };
+
+    // 合わせ鏡
+    let scr;
+    const stopScr = () => { scr?.getTracks().forEach(t => t.stop()); scr = null; $('scr').srcObject = null; };
+    $('scrBtn').onclick = async () => {
+      if (scr) return stopScr();
+      try {
+        scr = await navigator.mediaDevices.getDisplayMedia({ video: true, selfBrowserSurface: 'include' });
+        $('scr').srcObject = scr;
+        scr.getVideoTracks()[0].onended = stopScr;
+      } catch { }
+    };
+
+    // お絵かき録画
+    const pad = $('pad'), px = pad.getContext('2d');
+    px.fillStyle = '#fff'; px.fillRect(0, 0, 600, 300);
+    let hue = 0, last, recorder;
+    const pos = e => { const r = pad.getBoundingClientRect(); return [(e.clientX - r.left) * 600 / r.width, (e.clientY - r.top) * 300 / r.height]; };
+    pad.onpointerdown = e => { last = pos(e); };
+    addEventListener('pointerup', () => last = null);
+    pad.onpointermove = e => {
+      if (!last) return;
+      const now = pos(e);
+      px.strokeStyle = ink || `hsl(${hue += 5},90%,55%)`; px.lineWidth = 8; px.lineCap = 'round';
+      px.beginPath(); px.moveTo(...last); px.lineTo(...now); px.stroke();
+      last = now;
+    };
+    $('recBtn').onclick = () => {
+      if (recorder?.state === 'recording') return recorder.stop();
+      const chunks = [], stream = pad.captureStream(30);
+      recorder = new MediaRecorder(stream);
+      recorder.ondataavailable = e => chunks.push(e.data);
+      recorder.onstop = () => {
+        $('rec').src = URL.createObjectURL(new Blob(chunks, { type: recorder.mimeType }));
+        $('recMsg').textContent = '下で再生できます';
+      };
+      recorder.start();
+      $('recMsg').textContent = '● 録画中。何か描いてから、もう一度ボタン';
+      px.fillRect(0, 0, 600, 300);
+    };
+
+    // ドット絵
+    $('pic').onchange = async () => {
+      const f = $('pic').files[0];
+      if (!f) return;
+      const img = await createImageBitmap(f), c = $('dot');
+      c.width = 64; c.height = Math.max(1, Math.round(64 * img.height / img.width));
+      c.getContext('2d').drawImage(img, 0, 0, c.width, c.height);
+    };
+
+    // ペンの色とドット絵変身
+    let ink = '';
+    [['虹', ''], ['赤', '#e52b35'], ['オレンジ', '#ff8c1a'], ['黄', '#ffd500'], ['緑', '#2e9e44'], ['紫', '#7b3fa0'], ['茶', '#7a4a21']].forEach(([name, color]) => {
+      const b = document.createElement('button');
+      b.textContent = name;
+      b.onclick = () => ink = color;
+      $('colors').append(b);
+    });
+    $('clearBtn').onclick = () => { px.fillStyle = '#fff'; px.fillRect(0, 0, 600, 300); };
+    let morph;
+    $('pixBtn').onclick = () => {
+      clearInterval(morph);
+      const x = $('out').getContext('2d'), small = document.createElement('canvas');
+      const widths = [300, 200, 150, 100, 75, 60];
+      let i = 0;
+      morph = setInterval(() => {
+        small.width = widths[i]; small.height = widths[i] / 2;
+        small.getContext('2d').drawImage(pad, 0, 0, small.width, small.height);
+        x.imageSmoothingEnabled = false;
+        x.drawImage(small, 0, 0, 600, 300);
+        if (++i === widths.length) clearInterval(morph);
+      }, 250);
+    };
+
+    // コントローラー花火
+    const sky = $('sky'), sx = sky.getContext('2d');
+    let sparks = [], held = [];
+    const boom = (hue, x = 60 + Math.random() * 480, y = 40 + Math.random() * 160) => {
+      for (let i = 0; i < 80; i++) {
+        const a = Math.random() * Math.PI * 2, v = Math.random() * 4;
+        sparks.push({ x, y, vx: Math.cos(a) * v, vy: Math.sin(a) * v, hue, life: 60 });
+      }
+    };
+    sky.onclick = e => {
+      const r = sky.getBoundingClientRect();
+      boom(Math.random() * 360, (e.clientX - r.left) * 600 / r.width, (e.clientY - r.top) * 300 / r.height);
+    };
+  </script>
+</body>
+
+</html>
