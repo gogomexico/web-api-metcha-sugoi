@@ -23,15 +23,6 @@
       margin: 0;
       padding: 0;
     }
-
-    a {
-      color: #333;
-    }
-
-    section {
-      background: #f4f4f4;
-    }
-
     canvas,
     video {
       max-width: 100%
@@ -92,10 +83,10 @@
       <li><a href="#sec3">#3 Speech Synthesis API "読み上げるやつ"</a></li>
       <li><a href="#sec4">#4 EyeDropper API "Color Picker"</a></li>
       <li><a href="#sec5">#5 Document Picture-in-Picture API "ピクチャー・イン・ピクチャーってこれのことかよ"</a></li>
-      <li><a href="#sec"></a></li>
-      <li><a href="#sec"></a></li>
-      <li><a href="#sec"></a></li>
-      <li><a href="#sec20"># Battery Status API "バッテリー残量確認（画面でできるけど）</a></li>
+      <li><a href="#sec6">#6 Screen Capture API "画面に画面を映せる・・・"</a></li>
+      <li><a href="#sec7">#7 MediaRecorder API・CanvasAPI "描画MOVIE"</a></li>
+      <li><a href="#sec8">#8 File API・Canvas API "写真をドット絵にするアレ（ただのモザイク画像になるだけ）"</a></li>
+      <li><a href="#sec9">#9 Battery Status API "バッテリー残量確認（画面でできるけど）</a></li>
       </ol>
   </nav>
 
@@ -139,8 +130,8 @@
   <hr>
   <section id="sec4">
     <h2>#4 EyeDropper API "Color Picker"</h2>
-    <a target="_blank" href="">
-      MDN「　　」のページはコチラ！！！
+    <a target="_blank" href="https://developer.mozilla.org/en-US/docs/Web/API/EyeDropper_API">
+      MDN「EyeDropper_API」のページはコチラ！！！
     </a>
     <p>ブラウザの外の色も吸い取れます（PC版のChrome・Edge）。</p>
     <button id="eyeBtn">色を盗む</button> <input type="color" id="swatch"> <b id="color"></b>
@@ -149,49 +140,53 @@
   <hr>
   <section id="sec5">
     <h2>#5 Document Picture-in-Picture API "ピクチャー・イン・ピクチャーってこれのことかよ"</h2>
-    <a target="_blank" href="">
-      MDN「　　」のページはコチラ！！！
+    <a target="_blank" href="https://developer.mozilla.org/en-US/docs/Web/API/Document_Picture-in-Picture_API">
+      MDN「Document_Picture-in-Picture_API」のページはコチラ！！！
     </a>
-    <p>ネコが小窓になって、他のアプリの手前に居座ります（PC版のChrome・Edge）。</p>
-    <button id="pipBtn">🐱</button> <span id="pipMsg"></span>
+    <button id="pipBtn">Pop up the cat🐱</button> <span id="pipMsg"></span>
   </section>
   <hr>
-  <section>
-    <h2>🪞 Screen Capture APIを使った「無限合わせ鏡」</h2>
-    <a target="_blank" href="">
-      MDN「　　」のページはコチラ！！！
+  <section id="sec6">
+    <h2>#6 Screen Capture API "画面に画面を映せる・・・だと？！"</h2>
+    <a target="_blank" href="https://developer.mozilla.org/en-US/docs/Web/API/Screen_Capture_API">
+      MDN「Screen_Capture_API」のページはコチラ！！！
     </a>
     <p>共有する画面で、このタブか画面全体を選んでください。</p>
-    <button id="scrBtn">鏡の世界へ／止める</button>
+    <div>
+      <button id="scrBtn">Start</button>
+    </div>
     <video id="scr" muted autoplay playsinline></video>
   </section>
   <hr>
-  <section>
-    <h2>🎬 MediaRecorder APIを使った「お絵かきが動画になる」</h2>
-    <a target="_blank" href="">
-      MDN「　　」のページはコチラ！！！
+  <section id="sec7">
+    <h2>#7-1 MediaRecorder API ・Canvas API "描画MOVIE"</h2>
+    <a target="_blank" href="https://developer.mozilla.org/en-US/docs/Web/API/MediaRecorder">
+      MDN「MediaRecorder」のページはコチラ！！！
+    </a>
+    <a target="_blank" href="https://developer.mozilla.org/en-US/docs/Web/API/MediaRecorder">
+      MDN「CanvasAPI」のページはコチラ！！！
     </a>
     <p>ペンの色を選んで上の白い紙に果物を描いたら、変身ボタン！</p>
     <div id="colors"></div>
     <canvas id="pad" width="600" height="300" style="border:1px solid;touch-action:none"></canvas>
     <button id="recBtn">録画スタート／ストップ</button> <span id="recMsg"></span><br>
     <video id="rec" controls></video>
-    <h2>🍎 描いた果物をドット絵に変身</h2>
+    <h2>#7-2 CanvasAPI 描いた画像をドット絵に</h2>
     <button id="clearBtn">紙を白くする</button><button id="pixBtn">ドット絵に変身</button>
     <canvas id="out" width="600" height="300" style="border:1px solid"></canvas>
   </section>
   <hr>
-  <section>
-    <h2>👾 File APIとCanvas APIを使った「写真をドット絵にする機械」</h2>
-    <a target="_blank" href="">
-      MDN「　　」のページはコチラ！！！
+  <section id="sec8">
+    <h2>#8 File API・Canvas API "写真をドット絵にするアレ（ただのモザイク画像になるだけ）"</h2>
+    <a target="_blank" href="https://developer.mozilla.org/en-US/docs/Web/API/File_API">
+      MDN「File_API」のページはコチラ！！！
     </a>
     <input type="file" id="pic" accept="image/*"><br>
     <canvas id="dot" width="0" height="0" style="width:100%;image-rendering:pixelated"></canvas>
   </section>
   <hr>
-  <section id="sec20">
-    <h2># Battery Status API "バッテリー残量確認（画面でできるけど）"</h2>
+  <section id="sec9">
+    <h2>#9 Battery Status API "バッテリー残量確認（画面でできるけど）"</h2>
     <div>
       <a target="_blank" href="Battery Status API">
         MDN「Battery Status API」のページはコチラ！！！
